@@ -1,0 +1,205 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salsa - My hobby 💃</title>
+    <style>
+      body {
+        background: linear-gradient(
+          68.6deg,
+          rgb(252, 165, 241) 1.8%,
+          rgb(181, 255, 255) 100.5%
+        );
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      button {
+        display: block;
+        margin: 0 auto;
+        border: 1px solid plum;
+        background: white;
+        font-size: 20px;
+        border-radius: 6px;
+        padding: 10px 15px;
+        transition: all 150ms ease-in-out;
+      }
+
+      button:hover {
+        background: plum;
+        cursor: pointer;
+      }
+      .container {
+        max-width: 600px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      footer {
+        text-align: center;
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      .theme-button {
+        font-size: 10px;
+        background: black;
+        color: white;
+        padding: 5 8px;
+      }
+
+      .theme-button:hover {
+        color: black;
+        background: white;
+      }
+
+      .salsa-intro-picture {
+        border-radius: 10px;
+        transition: all 150ms ease-in-out;
+      }
+
+      .salsa-intro-picture:hover {
+        filter: contrast(80%);
+        transform: scale(1.1);
+      }
+
+      .grid {
+        margin: 15px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-gap: 20px;
+      }
+
+      .grid img {
+        width: 100%;
+        border-radius: 8px;
+        transition: all 150ms ease-in-out;
+      }
+
+      .grid img:hover {
+        transform: scale(2);
+      }
+
+      .dark {
+        background: linear-gradient(
+          112.1deg,
+          rgb(32, 38, 57) 11.4%,
+          rgb(63, 76, 119) 70.2%
+        );
+        color: white;
+      }
+
+      .dark .container {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .dark a {
+        color: plum;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="theme-button">Change theme</button>
+    <div class="container">
+      <h1>👩‍🍳Cooking</h1>
+      <h2>Cooking is not just an art! Cooking is fun!</h2>
+      <a href="https://en.wikipedia.org/wiki/Cooking" target="_blank">
+        <img
+          src="https://thumbs.dreamstime.com/b/happy-african-american-woman-cooking-tasting-dinner-pot-standing-modern-kitchen-home-housewife-preparing-healthy-food-210601242.jpg"
+          alt=""
+          class="cooking-intro-picture"
+        />
+      </a>
+      <div class="grid">
+        <img
+          src="https://media.istockphoto.com/id/640107874/de/foto/unbekannte-frauen-bereiten-frischen-gesunden-salat-zu.jpg?s=2048x2048&w=is&k=20&c=GsMOmdpy2T1pqIijlvcX0kDWCvxpWOK3ohhYcJnG0F8="
+          alt=""
+        />
+
+        <img
+          src="https://img.freepik.com/free-photo/front-view-beautiful-lady-cutting-tomatoes_23-2148332079.jpg?w=1380&t=st=1696326777~exp=1696327377~hmac=98e6aa4ad140b907306e30133cea9be57b1f5117e08083fbbcdc3299f5b8dbff"
+          alt=""
+        />
+        <img
+          src="https://cdn6.dissolve.com/p/D145_198_844/D145_198_844_1200.jpg"
+          alt=""
+        />
+        <img
+          src="https://img.freepik.com/premium-photo/lets-just-follow-recipe-cropped-shot-affectionate-young-couple-using-tablet-while-preparing-dinner-their-kitchen_590464-27274.jpg?w=1480"
+          alt=""
+        />
+      </div>
+      <p>
+        Cooking, cookery, or culinary arts is the art, science and craft of
+        using heat to make food more palatable, digestible, nutritious, or safe.
+        Cooking techniques and ingredients vary widely, from grilling food over
+        an open fire to using electric stoves, to baking in various types of
+        ovens, reflecting local conditions.
+        <br />
+        <br />
+        📖
+        <a href="https://en.wikipedia.org/wiki/Cooking" target="_blank">
+          Read more on Wikipedia
+        </a>
+      </p>
+    </div>
+    <button class="order-button">Get in touch for a private class</button>
+    <center>
+      <footer>
+        Coded with 💖<a
+          href="https://www.linkedin.com/in/obasola-oluwaseun-08975a45/"
+          target="_blank"
+          >by Seun Obash with HTML, CSS and JavaScript</a
+        >
+      </footer>
+    </center>
+    <script>
+      function order() {
+        let quanty = prompt(" Do you have any cooking experience?");
+        let name = prompt("What is your first name?");
+        let email = prompt("What is your email?");
+
+        alert(
+          "Thanks " +
+            name +
+            "! We'll be in touch soon with more details. Feel free to contact us if you have any questions cookingclasses@gmail.com"
+        );
+      }
+      let orderButton = document.querySelector(".order-button");
+      orderButton.addEventListener("click", order);
+
+      function changeTheme() {
+        let body = document.querySelector("body");
+
+        // body.classList.toggle("dark");
+
+        if (body.classList.contains("dark")) {
+          body.classList.remove("dark");
+        } else {
+          body.classList.add("dark");
+        }
+      }
+
+      let themeButton = document.querySelector(".theme-button");
+      themeButton.addEventListener("click", changeTheme);
+    </script>
+  </body>
+</html>
